@@ -1,0 +1,28 @@
+[Unit]
+Description=AetherAI Video Optimization Service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=aetherai-video
+Group=aetherai-video
+WorkingDirectory=/opt/aetherai-video
+EnvironmentFile=/etc/aetherai-video/env
+ExecStart=/opt/aetherai-video/bin/server
+Restart=on-failure
+RestartSec=5s
+
+# Resource limits — tune for your VPS.
+LimitNOFILE=65535
+
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ReadWritePaths=/var/lib/aetherai-video /etc/aetherai-video
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,11 @@
+# Local build output
+/bin/
+/server
+*.test
+
+# Local dev env — never commit real secrets
+/.env
+
+# Downloaded module cache — should not live in the repo
+/vendor/
+gcp.json
