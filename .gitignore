@@ -9,3 +9,4 @@
 # Downloaded module cache — should not live in the repo
 /vendor/
 gcp.json
+CLAUDE.md
